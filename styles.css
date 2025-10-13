@@ -265,6 +265,8 @@ body {
   transition: var(--transition);
   border: none;
   cursor: pointer;
+  text-align: center;
+  white-space: nowrap;
 }
 
 .btn-primary {
@@ -574,6 +576,99 @@ section {
   font-weight: 600;
 }
 
+/* Team Section */
+.team {
+  background: var(--white);
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 32px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.team-card {
+  background: var(--white);
+  padding: 40px 32px;
+  border-radius: 20px;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+  border: 1px solid transparent;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.team-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--primary);
+}
+
+.team-avatar {
+  width: 100px;
+  height: 100px;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24px;
+  transition: var(--transition);
+}
+
+.team-card:hover .team-avatar {
+  transform: scale(1.1);
+}
+
+.team-avatar svg {
+  width: 50px;
+  height: 50px;
+  color: var(--white);
+}
+
+.team-name {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--dark);
+  margin-bottom: 8px;
+}
+
+.team-role {
+  color: var(--text-light);
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+.team-linkedin {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  background: #0077b5;
+  color: var(--white);
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 14px;
+  transition: var(--transition);
+}
+
+.team-linkedin:hover {
+  background: #005885;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 119, 181, 0.3);
+}
+
+.team-linkedin svg {
+  width: 18px;
+  height: 18px;
+}
+
 /* Footer */
 .footer {
   background: var(--dark);
@@ -657,6 +752,8 @@ section {
     opacity: 0;
     visibility: hidden;
     transition: var(--transition);
+    align-items: center;
+    text-align: center;
   }
 
   .menu.show {
@@ -706,6 +803,39 @@ section {
     justify-content: center;
     margin-top: 16px;
   }
+
+  /* RTL mobile menu alignment */
+  html[dir="rtl"] .nav-container {
+    flex-direction: row-reverse;
+  }
+
+  html[dir="rtl"] .burger {
+    order: -1;
+  }
+
+  html[dir="rtl"] .menu {
+    align-items: center;
+    text-align: center;
+  }
+
+  html[dir="rtl"] .menu li {
+    width: 100%;
+    text-align: center;
+  }
+
+  html[dir="rtl"] .menu a {
+    display: block;
+    text-align: center;
+  }
+
+  html[dir="rtl"] .lang-switcher {
+    justify-content: center;
+  }
+
+  /* Responsive team grid for tablets */
+  .team-grid {
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  }
 }
 
 @media (max-width: 640px) {
@@ -720,10 +850,15 @@ section {
   .hero-buttons {
     flex-direction: column;
     width: 100%;
+    align-items: center;
   }
 
+  /* Fixed button sizing on mobile to match across all languages */
   .btn {
-    width: 100%;
+    width: auto;
+    min-width: 160px;
+    max-width: 240px;
+    padding: 14px 24px;
   }
 
   .service-card {
@@ -745,11 +880,26 @@ section {
   .logo-tagline-text {
     font-size: 14px;
   }
+
+  /* Responsive team grid for mobile */
+  .team-grid {
+    grid-template-columns: 1fr;
+    max-width: 400px;
+  }
+
+  .team-card {
+    padding: 32px 24px;
+  }
 }
 
 /* RTL support for Arabic */
 html[dir="rtl"] {
   font-family: var(--font-arabic);
+}
+
+html[dir="rtl"] body {
+  direction: rtl;
+  text-align: right;
 }
 
 html[dir="rtl"] .logo {
@@ -761,7 +911,12 @@ html[dir="rtl"] .nav-container {
 }
 
 html[dir="rtl"] .menu {
-  flex-direction: row-reverse;
+  direction: rtl;
+}
+
+html[dir="rtl"] .menu a::after {
+  left: auto;
+  right: 0;
 }
 
 html[dir="rtl"] .hero-buttons {
@@ -772,22 +927,87 @@ html[dir="rtl"] .about-content {
   direction: rtl;
 }
 
+html[dir="rtl"] .about-text {
+  text-align: right;
+}
+
 html[dir="rtl"] .footer-content {
   direction: rtl;
 }
 
+html[dir="rtl"] .footer-brand {
+  text-align: right;
+}
+
+html[dir="rtl"] .footer-column {
+  text-align: right;
+}
+
 html[dir="rtl"] .feature-item {
   flex-direction: row-reverse;
+  text-align: right;
 }
 
 html[dir="rtl"] .service-features li::before {
   left: auto;
   right: 0;
+  content: "←";
 }
 
 html[dir="rtl"] .service-features li {
   padding-left: 0;
   padding-right: 24px;
+  text-align: right;
+}
+
+html[dir="rtl"] .footer-links {
+  direction: rtl;
+}
+
+html[dir="rtl"] .services-grid {
+  direction: rtl;
+}
+
+html[dir="rtl"] .service-card {
+  text-align: right;
+}
+
+html[dir="rtl"] .hero-stats {
+  direction: rtl;
+}
+
+html[dir="rtl"] .stat {
+  text-align: center;
+}
+
+html[dir="rtl"] .about-features {
+  direction: rtl;
+  align-items: flex-end;
+}
+
+html[dir="rtl"] .lang-switcher {
+  flex-direction: row-reverse;
+}
+
+html[dir="rtl"] .section-header {
+  text-align: right;
+}
+
+html[dir="rtl"] .hero-content {
+  text-align: right;
+}
+
+html[dir="rtl"] .about-logo-tagline {
+  text-align: center;
+}
+
+/* RTL support for team section */
+html[dir="rtl"] .team-grid {
+  direction: rtl;
+}
+
+html[dir="rtl"] .team-card {
+  text-align: center;
 }
 
 /* Animations */

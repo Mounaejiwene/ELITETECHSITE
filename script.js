@@ -98,6 +98,7 @@ const translations = {
       home: "Accueil",
       about: "À Propos",
       services: "Services",
+      team: "Notre Équipe",
     },
     hero: {
       badge: "Innovation • Excellence • Transformation",
@@ -121,6 +122,12 @@ const translations = {
       feature2: "Solutions sur mesure",
       feature3: "Support continu",
       logoTagline: "Innovation • Excellence • Transformation",
+    },
+    team: {
+      label: "Notre Équipe",
+      title: "Rencontrez Notre Équipe",
+      description: "Des experts passionnés dédiés à votre succès",
+      role: "Membre de l'équipe",
     },
     services: {
       label: "Ce que nous faisons",
@@ -174,6 +181,7 @@ const translations = {
       home: "Home",
       about: "About",
       services: "Services",
+      team: "Our Team",
     },
     hero: {
       badge: "Innovation • Excellence • Transformation",
@@ -196,6 +204,12 @@ const translations = {
       feature2: "Custom solutions",
       feature3: "Continuous support",
       logoTagline: "Innovation • Excellence • Transformation",
+    },
+    team: {
+      label: "Our Team",
+      title: "Meet Our Team",
+      description: "Passionate experts dedicated to your success",
+      role: "Team Member",
     },
     services: {
       label: "What we do",
@@ -249,6 +263,7 @@ const translations = {
       home: "الرئيسية",
       about: "من نحن",
       services: "الخدمات",
+      team: "فريقنا",
     },
     hero: {
       badge: "ابتكار • تميز • تحول",
@@ -271,6 +286,12 @@ const translations = {
       feature2: "حلول مخصصة",
       feature3: "دعم مستمر",
       logoTagline: "ابتكار • تميز • تحول",
+    },
+    team: {
+      label: "فريقنا",
+      title: "تعرف على فريقنا",
+      description: "خبراء متحمسون مكرسون لنجاحك",
+      role: "عضو الفريق",
     },
     services: {
       label: "ما نقدمه",
@@ -326,9 +347,8 @@ function setLanguage(lang) {
   currentLang = lang
   localStorage.setItem("language", lang)
 
-  // Update HTML lang and dir attributes
-  document.documentElement.lang = lang
-  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr"
+  document.documentElement.setAttribute("lang", lang)
+  document.documentElement.setAttribute("dir", lang === "ar" ? "rtl" : "ltr")
 
   // Update all translatable elements
   document.querySelectorAll("[data-i18n]").forEach((element) => {
